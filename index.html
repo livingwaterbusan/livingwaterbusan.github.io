@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Living Water Church Busan</title>
+<meta name="description" content="International worship service in Busan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAFA;
+  --card: #FFFFFF;
+  --text: #18181B;
+  --sub: #71717A;
+  --muted: #A1A1AA;
+  --border: #E4E4E7;
+  --accent: #7C3AED;
+  --accent-light: #EDE9FE;
+  --accent-dark: #5B21B6;
+  --warm: #D97706;
+  --warm-light: #FEF3C7;
+  --green: #059669;
+  --green-light: #D1FAE5;
+  --coral: #DC2626;
+  --coral-light: #FEE2E2;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-kr: 'Noto Sans KR', sans-serif;
+  --radius: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; font-size: 14px; }
+.lang-hidden { display: none !important; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; height: 56px; padding: 0 24px; }
+.nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; margin-right: auto; }
+.nav-logo-icon { width: 28px; height: 28px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; }
+.nav-logo-text { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--sub); padding: 6px 12px; border-radius: 8px; text-decoration: none; transition: all 0.15s; }
+.nav-links a:hover { color: var(--text); background: #F4F4F5; }
+.lang-toggle { display: flex; background: #F4F4F5; border-radius: 8px; padding: 2px; margin-left: 10px; }
+.lang-toggle button { font-family: var(--font-sans); font-size: 12px; font-weight: 600; padding: 4px 10px; border: none; border-radius: 6px; cursor: pointer; transition: all 0.15s; background: transparent; color: var(--sub); }
+.lang-toggle button.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+@media (max-width: 580px) { .nav-links a { font-size: 12px; padding: 6px 8px; } }
+
+/* HERO */
+.hero { background: var(--text); color: #fff; padding: 56px 24px 48px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%; background: radial-gradient(ellipse at 80% 30%, rgba(124,58,237,0.15) 0%, transparent 70%); }
+.hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40%; height: 60%; background: radial-gradient(ellipse at 20% 80%, rgba(217,119,6,0.08) 0%, transparent 70%); }
+.hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.2); border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; color: #A78BFA; margin-bottom: 24px; }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #A78BFA; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 16px; }
+.hero h1 span { color: #A78BFA; }
+.hero-desc { font-size: 16px; color: rgba(255,255,255,0.5); max-width: 480px; line-height: 1.6; margin-bottom: 32px; }
+.hero-cards { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 20px 28px; backdrop-filter: blur(4px); min-width: 200px; }
+.hero-card .label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A78BFA; margin-bottom: 6px; }
+.hero-card .value { font-size: 28px; font-weight: 800; letter-spacing: -1px; line-height: 1.2; }
+.hero-card .detail { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+/* CONTENT */
+.content { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+/* COMMUNITY */
+.community { padding: 48px 0; }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
+.tag.purple { background: var(--accent-light); color: var(--accent); }
+.tag.warm { background: var(--warm-light); color: var(--warm); }
+.tag.green { background: var(--green-light); color: var(--green); }
+.section-heading { font-size: clamp(22px, 4vw, 30px); font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+.section-sub { font-size: 14px; color: var(--sub); margin-bottom: 20px; }
+.comm-img { width: 100%; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+.comm-img img { width: 100%; display: block; }
+.comm-caption { font-size: 12px; color: var(--muted); margin-top: 8px; font-style: italic; }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* RESOURCES */
+.resources { padding: 40px 0; }
+.res-grid { display: flex; flex-direction: column; gap: 6px; }
+.res-card { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; text-decoration: none; color: var(--text); transition: all 0.15s; }
+.res-card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.res-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.res-icon.pdf { background: #FEE2E2; color: #DC2626; }
+.res-icon.folder { background: var(--accent-light); color: var(--accent); }
+.res-card strong { font-size: 13px; font-weight: 600; }
+.res-card span { font-size: 11px; color: var(--muted); }
+.res-card .arrow { margin-left: auto; color: var(--muted); font-size: 14px; }
+
+/* VIDEO */
+.video { padding: 40px 0 48px; }
+.vid-frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+.vid-frame iframe { width: 100%; aspect-ratio: 16/9; border: none; display: block; }
+.vid-cap { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; }
+footer p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+footer .verse { font-family: var(--font-serif); font-style: italic; font-size: 13px; color: var(--sub); margin-top: 6px; }
+footer .contacts { margin-top: 12px; font-size: 13px; color: var(--text); }
+footer .contacts a { color: var(--accent); text-decoration: none; font-weight: 500; }
+
+.fade-up { opacity: 0; transform: translateY(12px); transition: opacity 0.4s ease, transform 0.4s ease; }
+.fade-up.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">LW</div>
+      <span class="nav-logo-text">Living Water</span>
+    </a>
+    <div class="nav-links">
+      <a href="#community" data-en>About</a><a href="#community" data-kr class="lang-hidden">소개</a>
+      <a href="#resources" data-en>Resources</a><a href="#resources" data-kr class="lang-hidden">자료실</a>
+      <a href="#video" data-en>Watch</a><a href="#video" data-kr class="lang-hidden">영상</a>
+      <div class="lang-toggle">
+        <button class="active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btn-kr" onclick="setLang('kr')">KR</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> <span data-en>International Worship · Busan</span><span data-kr class="lang-hidden">외국인 영어 예배 · 부산</span></div>
+
+    <h1 data-en>Living Water<br><span>Church</span></h1>
+    <h1 class="lang-hidden" data-kr>리빙워터<br><span>교회</span></h1>
+
+    <p class="hero-desc" data-en>A warm community for international students. Come as you are — you belong here.</p>
+    <p class="hero-desc lang-hidden" data-kr>외국인 학생들을 위한 따뜻한 공동체. 있는 그대로 오세요.</p>
+
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="label" data-en>Worship</div><div class="label lang-hidden" data-kr>예배</div>
+        <div class="value">Every Sunday</div>
+        <div class="value" style="color: #A78BFA;">2:30 PM</div>
+      </div>
+      <div class="hero-card">
+        <div class="label" data-en>Korean Lesson</div><div class="label lang-hidden" data-kr>한국어 수업</div>
+        <div class="value">Free Class</div>
+        <div class="detail" data-en>Sundays 4 PM &amp; Weekday</div>
+        <div class="detail lang-hidden" data-kr>일요일 오후 4시 &amp; 주중</div>
+      </div>
+      <div class="hero-card">
+        <div class="label" data-en>Healing Ministry</div><div class="label lang-hidden" data-kr>치유 사역</div>
+        <div class="value" style="font-size:18px; font-weight:600;">Pain · Insomnia<br>Depression · Anxiety</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<div class="content">
+  <section class="community fade-up" id="community">
+    <div class="tag purple" data-en>Our Community</div>
+    <div class="tag purple lang-hidden" data-kr>우리 공동체</div>
+    <h2 class="section-heading" data-en>Come as you are. You belong here.</h2>
+    <h2 class="section-heading lang-hidden" data-kr>있는 그대로 오세요. 여기가 당신의 자리입니다.</h2>
+    <p class="section-sub" data-en>Fellowship, food, and faith — every Sunday in Busan.</p>
+    <p class="section-sub lang-hidden" data-kr>교제, 식사, 그리고 믿음 — 매주 일요일 부산에서.</p>
+
+    <div class="comm-img">
+      <img src="community.png" alt="Living Water Church community" loading="lazy">
+    </div>
+
+    <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+      <span class="tag green" data-en>Free Lunch</span><span class="tag green lang-hidden" data-kr>무료 식사</span>
+      <span class="tag warm" data-en>Multilingual</span><span class="tag warm lang-hidden" data-kr>다국어</span>
+      <span class="tag purple" data-en>All Welcome</span><span class="tag purple lang-hidden" data-kr>누구나 환영</span>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- RESOURCES -->
+  <section class="resources fade-up" id="resources">
+    <div class="tag purple" data-en>Resources</div>
+    <div class="tag purple lang-hidden" data-kr>자료실</div>
+    <h2 class="section-heading" data-en>Evangelism materials</h2>
+    <h2 class="section-heading lang-hidden" data-kr>전도 자료</h2>
+    <p class="section-sub" data-en>Download and use freely for your ministry.</p>
+    <p class="section-sub lang-hidden" data-kr>사역에 자유롭게 다운받아 사용하세요.</p>
+
+    <div class="res-grid">
+      <a href="#" class="res-card" target="_blank">
+        <div class="res-icon pdf">&#128196;</div>
+        <div><strong data-en>Gospel Tract</strong><strong class="lang-hidden" data-kr>복음 전도지</strong><br><span>PDF · English</span></div>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a href="#" class="res-card" target="_blank">
+        <div class="res-icon pdf">&#128196;</div>
+        <div><strong data-en>Bible Study Guide</strong><strong class="lang-hidden" data-kr>성경 공부 가이드</strong><br><span>PDF · Weekly</span></div>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a href="#" class="res-card" target="_blank">
+        <div class="res-icon pdf">&#128196;</div>
+        <div><strong data-en>Invitation Card</strong><strong class="lang-hidden" data-kr>초대장 카드</strong><br><span>PDF · 4 per A4</span></div>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a href="#" class="res-card" target="_blank">
+        <div class="res-icon folder">&#128194;</div>
+        <div><strong data-en>All Resources</strong><strong class="lang-hidden" data-kr>전체 자료</strong><br><span>Google Drive</span></div>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- VIDEO -->
+  <section class="video fade-up" id="video">
+    <div class="tag warm" data-en>Watch</div>
+    <div class="tag warm lang-hidden" data-kr>영상</div>
+    <h2 class="section-heading" data-en>Latest message</h2>
+    <h2 class="section-heading lang-hidden" data-kr>최신 설교</h2>
+
+    <div class="vid-frame">
+      <iframe src="https://www.youtube.com/embed/RTtplG29DGA" allowfullscreen></iframe>
+    </div>
+    <p class="vid-cap">Genesis 3:15 — The First Promise of Redemption</p>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Living Water Church · Busan, South Korea</p>
+  <p class="verse">"Come to me, all who are weary and burdened, and I will give you rest." — Matthew 11:28</p>
+  <div class="contacts">
+    &#128222; Zen: <a href="tel:010-2202-9227">010-2202-9227</a>
+    &nbsp;·&nbsp;
+    Kevin: <a href="tel:010-3298-1050">010-3298-1050</a>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+function setLang(lang) {
+  const isKr = lang === 'kr';
+  document.querySelectorAll('[data-en]').forEach(el => el.classList.toggle('lang-hidden', isKr));
+  document.querySelectorAll('[data-kr]').forEach(el => el.classList.toggle('lang-hidden', !isKr));
+  document.getElementById('btn-en').classList.toggle('active', !isKr);
+  document.getElementById('btn-kr').classList.toggle('active', isKr);
+}
+</script>
+
+</body>
+</html>
